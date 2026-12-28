@@ -1,3 +1,4 @@
+#ifdef SQLCIPHER_CRYPTO_LIBTOMCRYPT
 /* LibTomCrypt, modular cryptographic library -- Tom St Denis */
 /* SPDX-License-Identifier: Unlicense */
 #include "tomcrypt_private.h"
@@ -28,3 +29,4 @@ int ecb_done(symmetric_ECB *ecb)
 
 
 #endif
+#endif /* SQLCIPHER_CRYPTO_LIBTOMCRYPT */

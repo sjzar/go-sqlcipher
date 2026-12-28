@@ -1,3 +1,4 @@
+#ifdef SQLCIPHER_CRYPTO_LIBTOMCRYPT
 /* LibTomCrypt, modular cryptographic library -- Tom St Denis */
 /* SPDX-License-Identifier: Unlicense */
 #include "tomcrypt_private.h"
@@ -12,3 +13,4 @@ struct ltc_prng_descriptor prng_descriptor[TAB_SIZE] = {
 
 LTC_MUTEX_GLOBAL(ltc_prng_mutex)
 
+#endif /* SQLCIPHER_CRYPTO_LIBTOMCRYPT */

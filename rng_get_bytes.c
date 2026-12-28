@@ -1,3 +1,4 @@
+#ifdef SQLCIPHER_CRYPTO_LIBTOMCRYPT
 /* LibTomCrypt, modular cryptographic library -- Tom St Denis */
 /* SPDX-License-Identifier: Unlicense */
 #include "tomcrypt_private.h"
@@ -165,3 +166,4 @@ unsigned long rng_get_bytes(unsigned char *out, unsigned long outlen,
    return 0;
 }
 #endif /* #ifdef LTC_RNG_GET_BYTES */
+#endif /* SQLCIPHER_CRYPTO_LIBTOMCRYPT */

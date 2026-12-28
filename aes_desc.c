@@ -1,3 +1,4 @@
+#ifdef SQLCIPHER_CRYPTO_LIBTOMCRYPT
 /* LibTomCrypt, modular cryptographic library -- Tom St Denis */
 /* SPDX-License-Identifier: Unlicense */
 
@@ -265,3 +266,4 @@ int AES_KS(int *keysize)
 
 #endif
 
+#endif /* SQLCIPHER_CRYPTO_LIBTOMCRYPT */

@@ -1,3 +1,4 @@
+#ifdef SQLCIPHER_CRYPTO_LIBTOMCRYPT
 /* LibTomCrypt, modular cryptographic library -- Tom St Denis */
 /* SPDX-License-Identifier: Unlicense */
 #include "tomcrypt_private.h"
@@ -27,3 +28,4 @@ int find_cipher(const char *name)
    return -1;
 }
 
+#endif /* SQLCIPHER_CRYPTO_LIBTOMCRYPT */

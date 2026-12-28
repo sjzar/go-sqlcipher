@@ -1,3 +1,4 @@
+#ifdef SQLCIPHER_CRYPTO_LIBTOMCRYPT
 /* LibTomCrypt, modular cryptographic library -- Tom St Denis */
 /* SPDX-License-Identifier: Unlicense */
 #include "tomcrypt_private.h"
@@ -29,3 +30,4 @@ int hmac_process(hmac_state *hmac, const unsigned char *in, unsigned long inlen)
 
 #endif
 
+#endif /* SQLCIPHER_CRYPTO_LIBTOMCRYPT */

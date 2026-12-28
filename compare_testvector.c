@@ -1,3 +1,4 @@
+#ifdef SQLCIPHER_CRYPTO_LIBTOMCRYPT
 /* LibTomCrypt, modular cryptographic library -- Tom St Denis */
 /* SPDX-License-Identifier: Unlicense */
 
@@ -88,3 +89,4 @@ int ltc_do_compare_testvector(const void* is, const unsigned long is_len, const 
       return CRYPT_FAIL_TESTVECTOR;
    }
 }
+#endif /* SQLCIPHER_CRYPTO_LIBTOMCRYPT */

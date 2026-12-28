@@ -1,3 +1,4 @@
+#ifdef SQLCIPHER_CRYPTO_LIBTOMCRYPT
 /* LibTomCrypt, modular cryptographic library -- Tom St Denis */
 /* SPDX-License-Identifier: Unlicense */
 #include "tomcrypt_private.h"
@@ -329,3 +330,4 @@ int  sha256_test(void)
 #endif
 
 
+#endif /* SQLCIPHER_CRYPTO_LIBTOMCRYPT */

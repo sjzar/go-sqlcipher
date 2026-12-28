@@ -1,3 +1,4 @@
+#ifdef SQLCIPHER_CRYPTO_LIBTOMCRYPT
 /* LibTomCrypt, modular cryptographic library -- Tom St Denis */
 /* SPDX-License-Identifier: Unlicense */
 #include "tomcrypt_private.h"
@@ -42,3 +43,4 @@ int register_prng(const struct ltc_prng_descriptor *prng)
    LTC_MUTEX_UNLOCK(&ltc_prng_mutex);
    return blank;
 }
+#endif /* SQLCIPHER_CRYPTO_LIBTOMCRYPT */

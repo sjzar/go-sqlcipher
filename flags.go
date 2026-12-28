@@ -29,11 +29,15 @@ package sqlite3
 #cgo CFLAGS: -DSQLITE_ENABLE_FTS5
 #cgo LDFLAGS: -lm
 
-// use libtomcrypt implementation in sqlcipher
-#cgo CFLAGS: -DSQLCIPHER_CRYPTO_LIBTOMCRYPT
-
-// disable anything "not portable" in libtomcrypt
-#cgo CFLAGS: -DLTC_NO_ASM
+// platform crypto provider selection:
+// - macOS: native CommonCrypto hardware-accelerated AES/SHA
+// - Windows: native CNG (bcrypt.h) hardware-accelerated AES/SHA
+// - Linux/other: bundled LibTomCrypt
+#cgo darwin CFLAGS: -DSQLCIPHER_CRYPTO_CC
+#cgo darwin LDFLAGS: -framework Security -framework CoreFoundation
+#cgo windows CFLAGS: -DSQLCIPHER_CRYPTO_CUSTOM=sqlcipher_cng_setup
+#cgo windows LDFLAGS: -lbcrypt
+#cgo !darwin,!windows CFLAGS: -DSQLCIPHER_CRYPTO_LIBTOMCRYPT -DLTC_NO_ASM
 
 // disable assertions
 #cgo CFLAGS: -DNDEBUG

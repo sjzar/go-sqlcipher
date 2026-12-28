@@ -1,3 +1,4 @@
+#ifdef SQLCIPHER_CRYPTO_LIBTOMCRYPT
 /* LibTomCrypt, modular cryptographic library -- Tom St Denis */
 /* SPDX-License-Identifier: Unlicense */
 #include "tomcrypt_private.h"
@@ -20,3 +21,4 @@ void zeromem(volatile void *out, size_t outlen)
       *mem++ = '\0';
    }
 }
+#endif /* SQLCIPHER_CRYPTO_LIBTOMCRYPT */
